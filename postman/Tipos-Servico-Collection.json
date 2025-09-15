@@ -1,0 +1,235 @@
+{
+	"info": {
+		"_postman_id": "tipos-servico-collection",
+		"name": "Tipos de Serviço - CRUD",
+		"description": "Collection para gerenciamento de tipos de serviços oferecidos",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Listar Todos Tipos de Serviço",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/tipos-servico",
+					"host": ["{{base_url}}"],
+					"path": ["api", "tipos-servico"]
+				}
+			}
+		},
+		{
+			"name": "Buscar Tipo de Serviço por ID",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/tipos-servico/{{tipo_servico_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "tipos-servico", "{{tipo_servico_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Criar Tipo de Serviço",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nome\": \"Manutenção Preventiva\",\n  \"descricao\": \"Serviço de manutenção preventiva de equipamentos\",\n  \"categoria\": \"MANUTENCAO\",\n  \"precoBase\": 150.00,\n  \"tempoEstimado\": 120,\n  \"ativo\": true\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/tipos-servico",
+					"host": ["{{base_url}}"],
+					"path": ["api", "tipos-servico"]
+				}
+			}
+		},
+		{
+			"name": "Atualizar Tipo de Serviço",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nome\": \"Manutenção Preventiva Atualizada\",\n  \"descricao\": \"Serviço de manutenção preventiva de equipamentos - Atualizado\",\n  \"categoria\": \"MANUTENCAO\",\n  \"precoBase\": 180.00,\n  \"tempoEstimado\": 90,\n  \"ativo\": true\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/tipos-servico/{{tipo_servico_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "tipos-servico", "{{tipo_servico_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Excluir Tipo de Serviço",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/tipos-servico/{{tipo_servico_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "tipos-servico", "{{tipo_servico_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Tipos de Serviço por Categoria",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/tipos-servico/categoria/{{categoria}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "tipos-servico", "categoria", "{{categoria}}"]
+				}
+			}
+		},
+		{
+			"name": "Tipos de Serviço Ativos",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/tipos-servico/ativos",
+					"host": ["{{base_url}}"],
+					"path": ["api", "tipos-servico", "ativos"]
+				}
+			}
+		},
+		{
+			"name": "Tipos de Serviço Inativos",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/tipos-servico/inativos",
+					"host": ["{{base_url}}"],
+					"path": ["api", "tipos-servico", "inativos"]
+				}
+			}
+		},
+		{
+			"name": "Listar Todas as Categorias",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/tipos-servico/categorias",
+					"host": ["{{base_url}}"],
+					"path": ["api", "tipos-servico", "categorias"]
+				}
+			}
+		},
+		{
+			"name": "Ativar Tipo de Serviço",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/tipos-servico/{{tipo_servico_id}}/ativar",
+					"host": ["{{base_url}}"],
+					"path": ["api", "tipos-servico", "{{tipo_servico_id}}", "ativar"]
+				}
+			}
+		},
+		{
+			"name": "Inativar Tipo de Serviço",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/tipos-servico/{{tipo_servico_id}}/inativar",
+					"host": ["{{base_url}}"],
+					"path": ["api", "tipos-servico", "{{tipo_servico_id}}", "inativar"]
+				}
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "tipo_servico_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "categoria",
+			"value": "MANUTENCAO",
+			"type": "string"
+		}
+	]
+}

@@ -1,0 +1,163 @@
+{
+	"info": {
+		"_postman_id": "orcamentos-collection",
+		"name": "Orçamentos - CRUD",
+		"description": "Collection para gerenciamento de orçamentos do sistema",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Listar Todos Orçamentos",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/orcamentos?clienteId=&status=&ordemServicoOrigemId=&searchTerm=",
+					"host": ["{{base_url}}"],
+					"path": ["api", "orcamentos"],
+					"query": [
+						{
+							"key": "clienteId",
+							"value": ""
+						},
+						{
+							"key": "status",
+							"value": ""
+						},
+						{
+							"key": "ordemServicoOrigemId",
+							"value": ""
+						},
+						{
+							"key": "searchTerm",
+							"value": ""
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "Buscar Orçamento por ID",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/orcamentos/{{orcamento_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "orcamentos", "{{orcamento_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Criar Orçamento",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numeroOrcamento\": \"ORC-2024-001\",\n  \"status\": \"PENDENTE\",\n  \"dataCriacao\": \"2024-01-15T10:00:00\",\n  \"dataValidade\": \"2024-02-15T23:59:59\",\n  \"clienteId\": 1,\n  \"ordemServicoOrigemId\": 1,\n  \"observacoes\": \"Orçamento para reparo do equipamento\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/orcamentos",
+					"host": ["{{base_url}}"],
+					"path": ["api", "orcamentos"]
+				}
+			}
+		},
+		{
+			"name": "Atualizar Orçamento",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numeroOrcamento\": \"ORC-2024-001\",\n  \"status\": \"APROVADO\",\n  \"dataCriacao\": \"2024-01-15T10:00:00\",\n  \"dataValidade\": \"2024-02-15T23:59:59\",\n  \"clienteId\": 1,\n  \"ordemServicoOrigemId\": 1,\n  \"observacoes\": \"Orçamento aprovado pelo cliente\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/orcamentos/{{orcamento_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "orcamentos", "{{orcamento_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Excluir Orçamento",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/orcamentos/{{orcamento_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "orcamentos", "{{orcamento_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Gerar PDF do Orçamento",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/orcamentos/{{orcamento_id}}/pdf",
+					"host": ["{{base_url}}"],
+					"path": ["api", "orcamentos", "{{orcamento_id}}", "pdf"]
+				}
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "orcamento_id",
+			"value": "1",
+			"type": "string"
+		}
+	]
+}

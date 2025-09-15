@@ -1,0 +1,221 @@
+{
+	"info": {
+		"_postman_id": "equipamentos-collection",
+		"name": "Equipamentos - CRUD",
+		"description": "Collection para gerenciamento de equipamentos dos clientes",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Listar Todos Equipamentos",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/equipamentos?clienteId=&searchTerm=",
+					"host": ["{{base_url}}"],
+					"path": ["api", "equipamentos"],
+					"query": [
+						{
+							"key": "clienteId",
+							"value": ""
+						},
+						{
+							"key": "searchTerm",
+							"value": ""
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "Buscar Equipamento por ID",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/equipamentos/{{equipamento_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "equipamentos", "{{equipamento_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Criar Equipamento",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nome\": \"Computador Desktop\",\n  \"tipo\": \"COMPUTADOR\",\n  \"marca\": \"Dell\",\n  \"modelo\": \"OptiPlex 7090\",\n  \"numeroSerieChassi\": \"ABC123456789\",\n  \"descricao\": \"Computador desktop para escritório\",\n  \"clienteId\": 1\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/equipamentos",
+					"host": ["{{base_url}}"],
+					"path": ["api", "equipamentos"]
+				}
+			}
+		},
+		{
+			"name": "Atualizar Equipamento",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nome\": \"Computador Desktop Atualizado\",\n  \"tipo\": \"COMPUTADOR\",\n  \"marca\": \"Dell\",\n  \"modelo\": \"OptiPlex 7090\",\n  \"numeroSerieChassi\": \"ABC123456789\",\n  \"descricao\": \"Computador desktop para escritório - Atualizado\",\n  \"clienteId\": 1\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/equipamentos/{{equipamento_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "equipamentos", "{{equipamento_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Excluir Equipamento",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/equipamentos/{{equipamento_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "equipamentos", "{{equipamento_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Equipamentos por Tipo",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/equipamentos/tipo/{{tipo_equipamento}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "equipamentos", "tipo", "{{tipo_equipamento}}"]
+				}
+			}
+		},
+		{
+			"name": "Listar Todos os Tipos",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/equipamentos/tipos",
+					"host": ["{{base_url}}"],
+					"path": ["api", "equipamentos", "tipos"]
+				}
+			}
+		},
+		{
+			"name": "Contar Equipamentos por Cliente",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/equipamentos/count/cliente/{{cliente_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "equipamentos", "count", "cliente", "{{cliente_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Buscar Equipamento por Número de Série/Chassi",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/equipamentos/serie-chassi/{{numero_serie}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "equipamentos", "serie-chassi", "{{numero_serie}}"]
+				}
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "equipamento_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "cliente_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "tipo_equipamento",
+			"value": "COMPUTADOR",
+			"type": "string"
+		},
+		{
+			"key": "numero_serie",
+			"value": "ABC123456789",
+			"type": "string"
+		}
+	]
+}

@@ -1,0 +1,191 @@
+{
+	"info": {
+		"_postman_id": "perfis-collection",
+		"name": "Perfis - CRUD",
+		"description": "Collection para gerenciamento de perfis do sistema",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Listar Todos Perfis",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/perfis",
+					"host": ["{{base_url}}"],
+					"path": ["api", "perfis"]
+				}
+			}
+		},
+		{
+			"name": "Listar Perfis Paginados",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/perfis/paginated?page=0&size=10&sort=id&direction=asc",
+					"host": ["{{base_url}}"],
+					"path": ["api", "perfis", "paginated"],
+					"query": [
+						{
+							"key": "page",
+							"value": "0"
+						},
+						{
+							"key": "size",
+							"value": "10"
+						},
+						{
+							"key": "sort",
+							"value": "id"
+						},
+						{
+							"key": "direction",
+							"value": "asc"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "Buscar Perfil por ID",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/perfis/{{perfil_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "perfis", "{{perfil_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Criar Perfil",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nome\": \"Técnico Senior\",\n  \"descricao\": \"Perfil para técnicos com experiência avançada\",\n  \"permissoes\": [1, 2, 3, 4, 5]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/perfis",
+					"host": ["{{base_url}}"],
+					"path": ["api", "perfis"]
+				}
+			}
+		},
+		{
+			"name": "Atualizar Perfil",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nome\": \"Técnico Senior Atualizado\",\n  \"descricao\": \"Perfil atualizado para técnicos com experiência avançada\",\n  \"permissoes\": [1, 2, 3, 4, 5, 6]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/perfis/{{perfil_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "perfis", "{{perfil_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Excluir Perfil",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/perfis/{{perfil_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "perfis", "{{perfil_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Buscar Perfis por Nome",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/perfis/search?nome={{nome_perfil}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "perfis", "search"],
+					"query": [
+						{
+							"key": "nome",
+							"value": "{{nome_perfil}}"
+						}
+					]
+				}
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "perfil_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "nome_perfil",
+			"value": "Técnico",
+			"type": "string"
+		}
+	]
+}

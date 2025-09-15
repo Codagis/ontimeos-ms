@@ -1,0 +1,316 @@
+{
+	"info": {
+		"_postman_id": "empresas-collection",
+		"name": "Empresas - CRUD",
+		"description": "Collection para gerenciamento de empresas do sistema whitelabel",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Listar Empresas (Paginado)",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/empresas?nomeFantasia=&razaoSocial=&cnpj=&cidade=&estado=&ativo=&page=0&size=10&sort=id&direction=asc",
+					"host": ["{{base_url}}"],
+					"path": ["api", "empresas"],
+					"query": [
+						{
+							"key": "nomeFantasia",
+							"value": ""
+						},
+						{
+							"key": "razaoSocial",
+							"value": ""
+						},
+						{
+							"key": "cnpj",
+							"value": ""
+						},
+						{
+							"key": "cidade",
+							"value": ""
+						},
+						{
+							"key": "estado",
+							"value": ""
+						},
+						{
+							"key": "ativo",
+							"value": ""
+						},
+						{
+							"key": "page",
+							"value": "0"
+						},
+						{
+							"key": "size",
+							"value": "10"
+						},
+						{
+							"key": "sort",
+							"value": "id"
+						},
+						{
+							"key": "direction",
+							"value": "asc"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "Buscar Empresa por ID",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/empresas/{{empresa_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "empresas", "{{empresa_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Buscar Empresa por CNPJ",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/empresas/cnpj/{{cnpj}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "empresas", "cnpj", "{{cnpj}}"]
+				}
+			}
+		},
+		{
+			"name": "Buscar Empresa por Email",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/empresas/email/{{email}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "empresas", "email", "{{email}}"]
+				}
+			}
+		},
+		{
+			"name": "Criar Empresa",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nomeFantasia\": \"Empresa Teste\",\n  \"razaoSocial\": \"Empresa Teste Ltda\",\n  \"cnpj\": \"12.345.678/0001-90\",\n  \"email\": \"contato@empresateste.com\",\n  \"telefone\": \"(11) 3333-4444\",\n  \"endereco\": \"Rua Empresa, 123\",\n  \"cidade\": \"São Paulo\",\n  \"estado\": \"SP\",\n  \"cep\": \"01234-567\",\n  \"ativo\": true\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/empresas",
+					"host": ["{{base_url}}"],
+					"path": ["api", "empresas"]
+				}
+			}
+		},
+		{
+			"name": "Atualizar Empresa",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nomeFantasia\": \"Empresa Atualizada\",\n  \"razaoSocial\": \"Empresa Atualizada Ltda\",\n  \"cnpj\": \"12.345.678/0001-90\",\n  \"email\": \"contato@empresaatualizada.com\",\n  \"telefone\": \"(11) 5555-6666\",\n  \"endereco\": \"Rua Atualizada, 456\",\n  \"cidade\": \"São Paulo\",\n  \"estado\": \"SP\",\n  \"cep\": \"01234-567\",\n  \"ativo\": true\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/empresas/{{empresa_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "empresas", "{{empresa_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Excluir Empresa",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/empresas/{{empresa_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "empresas", "{{empresa_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Listar Empresas Ativas",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/empresas/ativas",
+					"host": ["{{base_url}}"],
+					"path": ["api", "empresas", "ativas"]
+				}
+			}
+		},
+		{
+			"name": "Ativar Empresa",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/empresas/{{empresa_id}}/ativar",
+					"host": ["{{base_url}}"],
+					"path": ["api", "empresas", "{{empresa_id}}", "ativar"]
+				}
+			}
+		},
+		{
+			"name": "Inativar Empresa",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/empresas/{{empresa_id}}/inativar",
+					"host": ["{{base_url}}"],
+					"path": ["api", "empresas", "{{empresa_id}}", "inativar"]
+				}
+			}
+		},
+		{
+			"name": "Aplicar Tema Padrão",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/empresas/{{empresa_id}}/tema-padrao",
+					"host": ["{{base_url}}"],
+					"path": ["api", "empresas", "{{empresa_id}}", "tema-padrao"]
+				}
+			}
+		},
+		{
+			"name": "Listar Empresas com Customização",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/empresas/customizadas",
+					"host": ["{{base_url}}"],
+					"path": ["api", "empresas", "customizadas"]
+				}
+			}
+		},
+		{
+			"name": "Restaurar Empresa",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/empresas/{{empresa_id}}/restaurar",
+					"host": ["{{base_url}}"],
+					"path": ["api", "empresas", "{{empresa_id}}", "restaurar"]
+				}
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "empresa_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "cnpj",
+			"value": "12.345.678/0001-90",
+			"type": "string"
+		},
+		{
+			"key": "email",
+			"value": "contato@empresateste.com",
+			"type": "string"
+		}
+	]
+}

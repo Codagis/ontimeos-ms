@@ -1,0 +1,44 @@
+{
+	"info": {
+		"_postman_id": "imagens-temporarias-collection",
+		"name": "Imagens Temporárias - Acesso",
+		"description": "Collection para acesso a imagens temporárias do sistema",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Buscar Imagem Temporária",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/internal/temp-images/{{filename}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "internal", "temp-images", "{{filename}}"]
+				}
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "filename",
+			"value": "temp_image_123456.jpg",
+			"type": "string"
+		}
+	]
+}

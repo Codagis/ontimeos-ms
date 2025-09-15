@@ -1,0 +1,128 @@
+{
+	"info": {
+		"_postman_id": "pecas-materiais-collection",
+		"name": "Peças e Materiais - CRUD",
+		"description": "Collection para gerenciamento de peças e materiais do estoque",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Listar Todas Peças/Materiais",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/pecas-materiais",
+					"host": ["{{base_url}}"],
+					"path": ["api", "pecas-materiais"]
+				}
+			}
+		},
+		{
+			"name": "Buscar Peça/Material por ID",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/pecas-materiais/{{peca_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "pecas-materiais", "{{peca_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Criar Peça/Material",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nome\": \"Fonte de Alimentação 500W\",\n  \"descricao\": \"Fonte de alimentação ATX 500W para computadores\",\n  \"categoria\": \"HARDWARE\",\n  \"marca\": \"Corsair\",\n  \"modelo\": \"VS500\",\n  \"precoUnitario\": 250.00,\n  \"quantidadeEstoque\": 10,\n  \"quantidadeMinima\": 2,\n  \"unidadeMedida\": \"UNIDADE\",\n  \"codigoBarras\": \"1234567890123\",\n  \"localizacao\": \"Estante A-1\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/pecas-materiais",
+					"host": ["{{base_url}}"],
+					"path": ["api", "pecas-materiais"]
+				}
+			}
+		},
+		{
+			"name": "Atualizar Peça/Material",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nome\": \"Fonte de Alimentação 500W Atualizada\",\n  \"descricao\": \"Fonte de alimentação ATX 500W para computadores - Modelo atualizado\",\n  \"categoria\": \"HARDWARE\",\n  \"marca\": \"Corsair\",\n  \"modelo\": \"VS500\",\n  \"precoUnitario\": 280.00,\n  \"quantidadeEstoque\": 8,\n  \"quantidadeMinima\": 2,\n  \"unidadeMedida\": \"UNIDADE\",\n  \"codigoBarras\": \"1234567890123\",\n  \"localizacao\": \"Estante A-1\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/pecas-materiais/{{peca_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "pecas-materiais", "{{peca_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Excluir Peça/Material",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/pecas-materiais/{{peca_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "pecas-materiais", "{{peca_id}}"]
+				}
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "peca_id",
+			"value": "1",
+			"type": "string"
+		}
+	]
+}

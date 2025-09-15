@@ -1,0 +1,133 @@
+{
+	"info": {
+		"_postman_id": "itens-orcamento-collection",
+		"name": "Itens de Orçamento - CRUD",
+		"description": "Collection para gerenciamento de itens de orçamento",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Listar Itens do Orçamento",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/orcamentos/{{orcamento_id}}/itens",
+					"host": ["{{base_url}}"],
+					"path": ["api", "orcamentos", "{{orcamento_id}}", "itens"]
+				}
+			}
+		},
+		{
+			"name": "Buscar Item por ID",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/orcamentos/{{orcamento_id}}/itens/{{item_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "orcamentos", "{{orcamento_id}}", "itens", "{{item_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Criar Item no Orçamento",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"pecaMaterialId\": 1,\n  \"tipoServicoId\": 1,\n  \"descricao\": \"Troca de fonte de alimentação\",\n  \"quantidade\": 1,\n  \"valorUnitario\": 250.00\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/orcamentos/{{orcamento_id}}/itens",
+					"host": ["{{base_url}}"],
+					"path": ["api", "orcamentos", "{{orcamento_id}}", "itens"]
+				}
+			}
+		},
+		{
+			"name": "Atualizar Item do Orçamento",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"pecaMaterialId\": 1,\n  \"tipoServicoId\": 1,\n  \"descricao\": \"Troca de fonte de alimentação - Atualizado\",\n  \"quantidade\": 2,\n  \"valorUnitario\": 280.00\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/orcamentos/{{orcamento_id}}/itens/{{item_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "orcamentos", "{{orcamento_id}}", "itens", "{{item_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Excluir Item do Orçamento",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/orcamentos/{{orcamento_id}}/itens/{{item_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "orcamentos", "{{orcamento_id}}", "itens", "{{item_id}}"]
+				}
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "orcamento_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "item_id",
+			"value": "1",
+			"type": "string"
+		}
+	]
+}

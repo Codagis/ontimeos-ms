@@ -1,0 +1,213 @@
+{
+	"info": {
+		"_postman_id": "permissoes-collection",
+		"name": "Permissões - CRUD",
+		"description": "Collection para gerenciamento de permissões do sistema",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Listar Todas Permissões",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/permissoes",
+					"host": ["{{base_url}}"],
+					"path": ["api", "permissoes"]
+				}
+			}
+		},
+		{
+			"name": "Listar Permissões Paginadas",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/permissoes/paginated?page=0&size=10&sort=id&direction=asc",
+					"host": ["{{base_url}}"],
+					"path": ["api", "permissoes", "paginated"],
+					"query": [
+						{
+							"key": "page",
+							"value": "0"
+						},
+						{
+							"key": "size",
+							"value": "10"
+						},
+						{
+							"key": "sort",
+							"value": "id"
+						},
+						{
+							"key": "direction",
+							"value": "asc"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "Buscar Permissão por ID",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/permissoes/{{permissao_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "permissoes", "{{permissao_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Criar Permissão",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nome\": \"RELATORIOS_EXPORT\",\n  \"descricao\": \"Permite exportar relatórios\",\n  \"categoria\": \"RELATORIOS\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/permissoes",
+					"host": ["{{base_url}}"],
+					"path": ["api", "permissoes"]
+				}
+			}
+		},
+		{
+			"name": "Atualizar Permissão",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nome\": \"RELATORIOS_EXPORT\",\n  \"descricao\": \"Permite exportar relatórios em diferentes formatos\",\n  \"categoria\": \"RELATORIOS\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/permissoes/{{permissao_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "permissoes", "{{permissao_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Excluir Permissão",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/permissoes/{{permissao_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "permissoes", "{{permissao_id}}"]
+				}
+			}
+		},
+		{
+			"name": "Permissões por Categoria",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/permissoes/categoria/{{categoria}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "permissoes", "categoria", "{{categoria}}"]
+				}
+			}
+		},
+		{
+			"name": "Buscar Permissões por Nome",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/permissoes/search?nome={{nome_permissao}}",
+					"host": ["{{base_url}}"],
+					"path": ["api", "permissoes", "search"],
+					"query": [
+						{
+							"key": "nome",
+							"value": "{{nome_permissao}}"
+						}
+					]
+				}
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "permissao_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "categoria",
+			"value": "RELATORIOS",
+			"type": "string"
+		},
+		{
+			"key": "nome_permissao",
+			"value": "READ",
+			"type": "string"
+		}
+	]
+}
